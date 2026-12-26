@@ -4,6 +4,18 @@ export const HTML = `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sh.M SiteWatch | پایش سایت</title>
 <meta name="description" content="Sh.M SiteWatch — public cloud website monitoring by Sh.M">
+<link rel="icon" type="image/webp" href="/assets/icon.webp">
+<link rel="apple-touch-icon" href="/assets/icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sh.M SiteWatch">
+<meta property="og:title" content="Sh.M SiteWatch | پایش سایت">
+<meta property="og:description" content="Sh.M SiteWatch — public cloud website monitoring by Sh.M">
+<meta property="og:url" content="https://watch.shayanmonavari.ir/">
+<meta property="og:image" content="https://watch.shayanmonavari.ir/assets/icon.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sh.M SiteWatch | پایش سایت">
+<meta name="twitter:description" content="Sh.M SiteWatch — public cloud website monitoring by Sh.M">
+<meta name="twitter:image" content="https://watch.shayanmonavari.ir/assets/icon.webp">
 <style>
 :root{
 --bg:#0c0e11;--surface:#14171c;--surface2:#1a1e25;--surface3:#101318;
@@ -30,6 +42,7 @@ button,input,select{font:inherit}
 .logo .mark{width:42px;height:42px;border:1px solid var(--line2);border-radius:12px;
 background:var(--surface);display:grid;place-items:center;flex:none}
 .logo .mark svg{width:27px;height:27px}
+.logo .mark img{width:42px;height:42px;border-radius:12px;display:block;object-fit:cover}
 .logo small{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.35}
 .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 #userBox{color:var(--muted);font-size:14px;direction:ltr}
@@ -197,7 +210,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 0;font-s
 </head>
 <body>
 <header class="top"><div class="wrap bar">
-<div class="logo"><span class="mark"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="7" width="40" height="30" rx="6" stroke="#2fbf9b" stroke-width="3"/><path d="M10 24h8l4-9 6 17 4-8h6" stroke="#eef1f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 43h12" stroke="#2fbf9b" stroke-width="3" stroke-linecap="round"/></svg></span><span>Sh.M SiteWatch<small data-i="tagline">پایش ابری سایت · Sh.M</small></span></div>
+<div class="logo"><span class="mark"><img src="/assets/icon.webp" alt="Sh.M SiteWatch" width="42" height="42"></span><span>Sh.M SiteWatch<small data-i="tagline">پایش ابری سایت · Sh.M</small></span></div>
 <div class="actions"><button class="btn" id="langBtn">English</button><span id="userBox"></span><button class="btn hidden" id="logoutBtn" data-i="logout">خروج</button></div>
 </div></header>
 <main class="wrap">

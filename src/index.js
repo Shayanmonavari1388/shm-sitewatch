@@ -384,7 +384,18 @@ export async function runDueChecks(env) {
 }
 
 import { HTML } from "./ui.js";
+import { ICON_WEBP_BASE64 } from "./icon.js";
 
+let iconBytes = null;
+function iconResponse() {
+  if (!iconBytes) {
+    const bin = atob(ICON_WEBP_BASE64);
+    iconBytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) iconBytes[i] = bin.charCodeAt(i);
+  }
+  return new Response(iconBytes, { headers: securityHeaders({
+    "content-type": "image/webp", "cache-control": "public, max-age=86400" }) });
+}
 function securityHeaders(headers = {}) {
   return {
     "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -570,7 +581,7 @@ function statusPageHtml(d) {
     `<div class="row"><span>${escHtml(i.type)}</span><span>${escHtml(i.started_at)}</span><span>${i.resolved_at ? escHtml(i.resolved_at) : "—"}</span></div>`).join("")
     : `<p class="muted">No recent incidents · رخدادی ثبت نشده است</p>`;
   return `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" type="image/webp" href="/assets/icon.webp">
 <title>${escHtml(d.name)} | Sh.M SiteWatch</title><style>
 body{margin:0;background:#0c0e11;color:#eef1f5;font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.85}
 .wrap{max-width:760px;margin:auto;padding:44px 20px}.card{background:#14171c;border:1px solid #262c36;border-radius:16px;padding:26px}
@@ -604,6 +615,9 @@ export default {
         const res = await handleApi(request, env, url);
         for (const [k, v] of Object.entries(securityHeaders())) res.headers.set(k, v);
         return res;
+      }
+      if ((url.pathname === "/assets/icon.webp" || url.pathname === "/favicon.ico" || url.pathname === "/favicon.webp") && request.method === "GET") {
+        return iconResponse();
       }
       const statusMatch = url.pathname.match(/^\/status\/([0-9a-f]{32})$/);
       if (statusMatch && request.method === "GET") {

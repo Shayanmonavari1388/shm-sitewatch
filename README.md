@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://watch.shayanmonavari.ir/assets/icon.webp" alt="Sh.M SiteWatch" width="160">
+
 # Sh.M SiteWatch
 
 **Public cloud website monitoring on Cloudflare Workers — status, speed, security, SEO, history, and outage incidents.**

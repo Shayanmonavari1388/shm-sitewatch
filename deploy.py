@@ -5,21 +5,29 @@ Creates only new resources named shm-sitewatch / shm-sitewatch-db and binds SHM_
 Refuses to overwrite an existing Worker or D1 database with those names,
 except when --update is passed for a deliberate redeploy of this product.
 """
-import json, pathlib, subprocess, sys
+import base64, gzip, json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 update = "--update" in sys.argv
 index_js = (ROOT / "src/index.js").read_text()
 ui_js = (ROOT / "src/ui.js").read_text()
+icon_js = (ROOT / "src/icon.js").read_text()
 schema = (ROOT / "schema.sql").read_text()
 statements = [s.strip() for s in schema.split(";\n") if s.strip() and not s.strip().startswith("PRAGMA")]
 
+# Compress the module payload: embedding the icon makes a plain
+# --arguments-json call exceed the OS argument-length limit.
+payload = base64.b64encode(gzip.compress(json.dumps(
+    {"indexJs": index_js, "uiJs": ui_js, "iconJs": icon_js, "statements": statements}
+).encode(), compresslevel=9)).decode()
 code = f"""
 async () => {{
   const update = {str(update).lower()};
-  const indexJs = {json.dumps(index_js)};
-  const uiJs = {json.dumps(ui_js)};
-  const statements = {json.dumps(statements)};
+  const payloadB64 = "{payload}";
+  const payloadBytes = Uint8Array.from(atob(payloadB64), c => c.charCodeAt(0));
+  const payloadText = await new Response(
+    new Blob([payloadBytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  const {{ indexJs, uiJs, iconJs, statements }} = JSON.parse(payloadText);
   const zoneId = "ebf4ad98a0c9b48031f7dfcd8a5b014b";
   const hostname = "watch.shayanmonavari.ir";
   const out = {{}};
@@ -97,6 +105,7 @@ async () => {{
   form.append("metadata", new Blob([JSON.stringify(metadata)], {{type:"application/json"}}));
   form.append("index.js", new Blob([indexJs], {{type:"application/javascript+module"}}), "index.js");
   form.append("ui.js", new Blob([uiJs], {{type:"application/javascript+module"}}), "ui.js");
+  form.append("icon.js", new Blob([iconJs], {{type:"application/javascript+module"}}), "icon.js");
   const uploaded = await cloudflare.request({{method:"PUT", path:`/accounts/${{accountId}}/workers/scripts/shm-sitewatch`, body:form}});
   out.worker = {{name:"shm-sitewatch", id: uploaded.result && uploaded.result.id}};
   const schedules = await cloudflare.request({{method:"PUT", path:`/accounts/${{accountId}}/workers/scripts/shm-sitewatch/schedules`, body:[{{cron:"*/5 * * * *"}}]}});
