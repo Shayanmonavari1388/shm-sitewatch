@@ -19,6 +19,34 @@
 
 Public cloud website monitoring by **Sh.M**. Users sign in with their unified Sh.M account, add their own websites, and track status, speed, security, SEO, history and outage incidents. It is separate from Sh.M SitePulse, the local CLI/web tool.
 
+## Download and run
+
+Use the live app at [watch.shayanmonavari.ir](https://watch.shayanmonavari.ir) — no download or install is needed. To run your own copy, clone the source and deploy it to Cloudflare Workers:
+
+```bash
+git clone https://github.com/Shayanmonavari1388/shm-sitewatch.git
+cd shm-sitewatch
+npm test
+```
+
+Then follow the Deploy section below (Cloudflare account, D1 database, and a Sh.M Portal service binding are required).
+
+<div dir="rtl" lang="fa">
+
+## دانلود و اجرا
+
+نسخه‌ی زنده در [watch.shayanmonavari.ir](https://watch.shayanmonavari.ir) است و نیازی به دانلود و نصب ندارد. برای اجرای نسخه‌ی خودتان، سورس را clone کنید و روی Cloudflare Workers مستقر کنید:
+
+```bash
+git clone https://github.com/Shayanmonavari1388/shm-sitewatch.git
+cd shm-sitewatch
+npm test
+```
+
+سپس بخش Deploy در ادامه را دنبال کنید (حساب Cloudflare، پایگاه داده‌ی D1 و اتصال سرویس Sh.M Portal لازم است).
+
+</div>
+
 ## استفاده / Using SiteWatch
 
 1. در [watch.shayanmonavari.ir](https://watch.shayanmonavari.ir) با حساب یکپارچه Sh.M ثبت‌نام یا وارد شوید؛ تأیید ایمیل و فراموشی رمز همان سیستم Sh.M است.
