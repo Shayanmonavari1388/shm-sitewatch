@@ -1,0 +1,13 @@
+{
+  "name": "shm-sitewatch",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Public cloud website monitoring on Cloudflare Workers by Sh.M",
+  "author": "Shayan Monavari",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check src/index.js && node --check src/ui.js",
+    "test": "node test/validate-url.test.mjs && node test/auth-shm.test.mjs && node test/alerts-status.test.mjs"
+  }
+}
